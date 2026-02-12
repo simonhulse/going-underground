@@ -1,0 +1,27 @@
+[project]
+name = "underground"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Simon Hulse", email = "simonhulse@protonmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "gtfs-realtime-bindings",
+    "pandas",
+    "requests",
+]
+
+[project.scripts]
+nyc = "underground.nyc:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+gtfs-realtime-bindings = { git = "https://github.com/sloria/gtfs-realtime-bindings.git", subdirectory = "python", rev = "sloria" }
+
+[tool.setuptools.package-data]
+nyc = ["nyc/data/*.csv"]
